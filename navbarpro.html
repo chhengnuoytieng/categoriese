@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Filter</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f8;
+            padding: 40px 20px;
+        }
+
+        .menu {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            text-transform: uppercase;
+            font-size: 30px;
+        }
+
+        .underline {
+            width: 70px;
+            height: 4px;
+            background: #c59d5f;
+            margin: 10px auto;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border: 2px solid #c59d5f;
+            border-radius: 6px;
+            background: transparent;
+            color: #c59d5f;
+            cursor: pointer;
+            text-transform: capitalize;
+            font-size: 16px;
+        }
+
+        .filter-btn:hover {
+            background: #c59d5f;
+            color: white;
+        }
+
+        .section-center {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .photo {
+            width: 180px;
+            height: 130px;
+            object-fit: cover;
+            border: 4px solid #c59d5f;
+            border-radius: 8px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px dotted #777;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .item-info h4 {
+            text-transform: capitalize;
+        }
+
+        .price {
+            color: #c59d5f;
+        }
+
+        .item-text {
+            color: #617d98;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 700px) {
+            .section-center {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .menu-item {
+                flex-direction: column;
+            }
+
+            .photo {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="menu">
+
+    <div class="title">
+        <h2>Our Menu</h2>
+        <div class="underline"></div>
+    </div>
+
+    <div class="btn-container">
+        <button class="filter-btn" data-id="all">All</button>
+        <button class="filter-btn" data-id="breakfast">Breakfast</button>
+        <button class="filter-btn" data-id="lunch">Lunch</button>
+        <button class="filter-btn" data-id="shakes">Shakes</button>
+    </div>
+
+    <div class="section-center"></div>
+
+</section>
+
+<script>
+
+    // Menu Array
+    const menu = [
+        {
+            id: 1,
+            title: "Buttermilk Pancakes",
+            category: "breakfast",
+            price: 15.99,
+            img: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=500",
+            desc: "Delicious pancakes with fresh fruit and syrup."
+        },
+        {
+            id: 2,
+            title: "Country Breakfast",
+            category: "breakfast",
+            price: 12.99,
+            img: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=500",
+            desc: "Fresh eggs with toast and vegetables."
+        },
+        {
+            id: 3,
+            title: "Chicken Burger",
+            category: "lunch",
+            price: 18.99,
+            img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500",
+            desc: "Juicy chicken burger with fresh vegetables."
+        },
+        {
+            id: 4,
+            title: "Steak Dinner",
+            category: "lunch",
+            price: 25.99,
+            img: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500",
+            desc: "Delicious steak served with fresh vegetables."
+        },
+        {
+            id: 5,
+            title: "Chocolate Milkshake",
+            category: "shakes",
+            price: 8.99,
+            img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500",
+            desc: "Creamy chocolate milkshake."
+        },
+        {
+            id: 6,
+            title: "Strawberry Shake",
+            category: "shakes",
+            price: 9.99,
+            img: "https://images.unsplash.com/photo-1553787499-6f9133860278?w=500",
+            desc: "Fresh strawberry milkshake."
+        }
+    ];
+
+    const sectionCenter = document.querySelector(".section-center");
+
+    const filterbtn = document.querySelectorAll(".filter-btn");
+
+
+    // Display all menu when page loads
+    window.addEventListener("DOMContentLoaded", function() {
+        displayMenuItem(menu);
+    });
+
+
+    // Filter buttons
+    filterbtn.forEach(function(btn) {
+
+        btn.addEventListener("click", function(e) {
+
+            const category = e.currentTarget.dataset.id;
+
+            const menuCategory = menu.filter(function(menuItem) {
+
+                return menuItem.category === category;
+
+            });
+
+            if(category === "all") {
+                displayMenuItem(menu);
+            }
+            else {
+                displayMenuItem(menuCategory);
+            }
+
+        });
+
+    });
+
+
+    // Display menu
+    function displayMenuItem(menuItem) {
+
+        let displayMenu = menuItem.map(function(item) {
+
+            return `
+                <article class="menu-item">
+
+                    <img src="${item.img}" class="photo" alt="${item.title}">
+
+                    <div class="item-info">
+
+                        <header>
+                            <h4>${item.title}</h4>
+                            <h4 class="price">$${item.price}</h4>
+                        </header>
+
+                        <p class="item-text">${item.desc}</p>
+
+                    </div>
+
+                </article>
+            `;
+
+        });
+
+        displayMenu = displayMenu.join("");
+
+        sectionCenter.innerHTML = displayMenu;
+
+    }
+
+</script>
+
+</body>
+</html>
